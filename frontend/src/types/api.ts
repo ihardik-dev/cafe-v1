@@ -64,7 +64,7 @@ export interface Order {
 
 export interface Reservation {
   id: string;
-  userId: string;
+  userId: string | null;
   /** ISO string instant in UTC representing scheduled Asia/Kolkata date/time */
   reservationDateTime: string;
   guestCount: number;

@@ -93,8 +93,10 @@ model OrderItem {
 
 model Reservation {
   id                  String            @id @default(uuid()) @db.Uuid
-  userId              String            @db.Uuid
-  user                User              @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  userId              String?           @db.Uuid
+  guestName           String?           @db.VarChar(100)
+  guestEmail          String?           @db.VarChar(254)
+  user                User?             @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   reservationDateTime DateTime          @db.Timestamptz(3)
   guestCount          Int
   status              ReservationStatus @default(CONFIRMED)

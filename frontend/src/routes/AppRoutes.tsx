@@ -52,13 +52,14 @@ export function AppRoutes() {
             <Route path="/menu/:id" element={<MenuItemDetailPage />} />
             <Route path="/cart" element={<CartPage />} />
 
+            <Route path="/reservations/new" element={<NewReservationPage />} />
+
             {/* Customer Protected Routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/orders/:id" element={<OrderDetailPage />} />
               <Route path="/reservations" element={<ReservationsPage />} />
-              <Route path="/reservations/new" element={<NewReservationPage />} />
               <Route path="/profile" element={<ProfilePage />} />
             </Route>
 

@@ -1,7 +1,7 @@
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import { AppError } from '../../lib/errors.js';
 import { canCancelReservation, RESERVATION_CANCELLATION_WINDOW_MS, indiaLocalDateTimeToUtc } from '../../lib/time.js';
-import type { CreateReservationInput } from './schemas.js';
+import type { CreateGuestReservationInput, CreateReservationInput } from './schemas.js';
 
 export async function createReservation(db: PrismaClient, userId: string, input: CreateReservationInput, now = new Date()) {
   const reservationDateTime = indiaLocalDateTimeToUtc(input.reservationDateTime);
@@ -58,4 +58,27 @@ export async function cancelCustomerReservation(db: PrismaClient, userId: string
   });
   if (result.count !== 1) throw new AppError(409, 'The reservation can no longer be cancelled');
   return { ...reservation, status: 'CANCELLED' as const };
+}
+
+export async function createGuestReservation(db: PrismaClient, input: CreateGuestReservationInput) {
+  const reservationDateTime = indiaLocalDateTimeToUtc(input.reservationDateTime);
+  if (reservationDateTime.getTime() <= Date.now()) {
+    throw new AppError(400, 'Reservation date and time must be in the future');
+  }
+  try {
+    return await db.reservation.create({
+      data: {
+        reservationDateTime,
+        guestCount: input.guestCount,
+        guestName: input.guestName,
+        guestEmail: input.guestEmail,
+      },
+      select: { id: true, reservationDateTime: true, guestCount: true, status: true },
+    });
+  } catch (error) {
+    if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') {
+      throw new AppError(409, 'You already have a reservation at this date and time');
+    }
+    throw error;
+  }
 }

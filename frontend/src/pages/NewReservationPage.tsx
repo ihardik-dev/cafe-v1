@@ -1,30 +1,76 @@
-import { Link } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { apiClient, AUTH_TOKEN_KEY } from '@/api/client';
 import { Button } from '@/components/ui/Button';
-import { ArrowLeft } from 'lucide-react';
+
+type Booking = { id: string; reservationDateTime: string; guestCount: number };
 
 export function NewReservationPage() {
+  const signedIn = Boolean(localStorage.getItem(AUTH_TOKEN_KEY));
+  const [booking, setBooking] = useState<Booking>();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    const form = new FormData(event.currentTarget);
+    const details = {
+      reservationDateTime: form.get('reservationDateTime'),
+      guestCount: Number(form.get('guestCount')),
+    };
+    setError('');
+    setSubmitting(true);
+    try {
+      const { reservation } = await apiClient.post<unknown, { reservation: Booking }>(
+        signedIn ? '/reservations' : '/reservations/guest',
+        signedIn ? details : { ...details, guestName: form.get('guestName'), guestEmail: form.get('guestEmail') },
+      );
+      setBooking(reservation);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Could not reserve a table. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const inputClass = 'mt-1 block w-full rounded-lg border border-border-normal bg-surface-primary p-2';
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
-      <Link
-        to="/reservations"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-content-secondary hover:text-brand-primary mb-6"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to Reservations</span>
-      </Link>
-      <div className="rounded-2xl border border-border-normal bg-surface-primary p-8 shadow-beautiful-sm text-center">
-        <h1 className="text-xl font-bold text-content-primary">Reserve a Table</h1>
-        <p className="mt-2 text-xs text-content-secondary">
-          Select date, time in Asia/Kolkata, and party size (1 to 6 guests). (Form and validation
-          wired in Phase 7).
-        </p>
-        <div className="mt-6">
-          <Link to="/reservations">
-            <Button variant="secondary" size="md">
-              Cancel
+    <div className="mx-auto max-w-xl px-4 py-12">
+      <div className="rounded-2xl border border-border-normal bg-surface-primary p-6">
+        <h1 className="text-2xl font-bold">Reserve a table</h1>
+        {booking ? (
+          <div role="status" className="mt-4 space-y-2">
+            <p className="font-semibold">Your table is confirmed.</p>
+            <p>{new Date(booking.reservationDateTime).toLocaleString('en-IN', {
+              timeZone: 'Asia/Kolkata', dateStyle: 'long', timeStyle: 'short',
+            })} IST · {booking.guestCount} guest{booking.guestCount === 1 ? '' : 's'}</p>
+            <p className="break-all text-sm">Booking reference {booking.id}</p>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-6 space-y-4">
+            {!signedIn && (
+              <>
+                <label className="block">Name
+                  <input name="guestName" autoComplete="name" maxLength={100} required className={inputClass} />
+                </label>
+                <label className="block">Email
+                  <input name="guestEmail" type="email" autoComplete="email" maxLength={254} required className={inputClass} />
+                </label>
+              </>
+            )}
+            <label className="block">Date and time (IST)
+              <input name="reservationDateTime" type="datetime-local" required className={inputClass} />
+            </label>
+            <label className="block">Party size
+              <input name="guestCount" type="number" min={1} max={6} defaultValue={2} required className={inputClass} />
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <Button type="submit" variant="primary" size="md" disabled={submitting}>
+              {submitting ? 'Booking…' : 'Confirm reservation'}
             </Button>
-          </Link>
-        </div>
+          </form>
+        )}
       </div>
     </div>
   );

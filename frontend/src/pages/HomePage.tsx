@@ -1,4 +1,10 @@
-import { HeroVideoStory, FeaturedProductsShowcase, VisitBlock } from '@/features/home';
+import {
+  HeroVideoStory,
+  FeaturedProductsShowcase,
+  CraftStoryBlock,
+  TestimonialsBlock,
+  VisitBlock,
+} from '@/features/home';
 
 export function HomePage() {
   return (
@@ -8,6 +14,12 @@ export function HomePage() {
 
       {/* 4.4: Pinned Featured Products Showcase */}
       <FeaturedProductsShowcase />
+
+      {/* Bakery Craft & Story */}
+      <CraftStoryBlock />
+
+      {/* Guest Notes */}
+      <TestimonialsBlock />
 
       {/* 4.5: Visit Block (/#visit anchor) */}
       <VisitBlock />

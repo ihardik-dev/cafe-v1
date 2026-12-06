@@ -20,14 +20,14 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: '[YOUR CAFE NAME]',
-  heroQuote: 'Life is short. Enjoy your coffee.',
-  address: '[STREET, AREA, CITY, PIN]',
-  openingHoursIST: '[e.g. Mon–Sun, 8:00 AM – 11:00 PM]',
-  phone: '[PHONE]',
-  email: '[EMAIL]',
-  googleMapsUrl: '[URL]',
+  brandName: 'Butter & Crumb',
+  heroQuote: 'Baked fresh every morning. Worth saving room for.',
+  address: '42 Maplewood Lane, Indiranagar, Bengaluru 560038',
+  openingHoursIST: 'Mon–Sun, 8:00 AM – 11:00 PM',
+  phone: '+91 89508 39323',
+  email: 'hardikmakkar.dev@gmail.com',
+  googleMapsUrl: 'https://maps.google.com/?q=Indiranagar+Bengaluru',
   socialLinks: {
-    instagram: '[INSTAGRAM, etc.]',
+    instagram: 'https://instagram.com/butterandcrumb.cafe',
   },
 };

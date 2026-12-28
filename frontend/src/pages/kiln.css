@@ -51,6 +51,30 @@
 .kc-main { flex: 1; padding-top: 80px; }
 .kc-main-home { padding-top: 0; }
 
+@media (forced-colors: none) {
+  .kc-main::before,
+  .kc-main::after {
+    content: '';
+    position: fixed;
+    inset-inline: 0;
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  .kc-main::before {
+    top: 0;
+    height: clamp(36px, 8vh, 80px);
+    background: linear-gradient(to bottom, rgb(12 10 9 / .5), transparent);
+  }
+
+  .kc-main::after {
+    bottom: 0;
+    height: clamp(30px, 8vh, 76px);
+    background: linear-gradient(to top, rgb(12 10 9 / .58), transparent);
+  }
+}
+
+
 .kc-nav {
   position: fixed;
   inset: 0 0 auto;

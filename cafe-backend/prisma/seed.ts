@@ -20,7 +20,7 @@ async function main(): Promise<void> {
           });
         }
       }
-    });
+    }, { maxWait: 15_000, timeout: 30_000 });
 
     const hashedPassword = await hashPassword(config.ADMIN_PASSWORD);
     const existingAdmin = await db.user.findFirst({

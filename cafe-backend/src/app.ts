@@ -1,3 +1,4 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import Fastify, { type FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
 import jwt from '@fastify/jwt';
@@ -158,4 +159,19 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   }
 
   return app;
+}
+
+let serverlessApp: Promise<FastifyInstance> | undefined;
+
+export default async function handleRequest(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  serverlessApp ??= buildApp().then(async (app) => {
+    await app.ready();
+    return app;
+  }).catch((error) => {
+    serverlessApp = undefined;
+    throw error;
+  });
+
+  const app = await serverlessApp;
+  app.server.emit('request', request, response);
 }

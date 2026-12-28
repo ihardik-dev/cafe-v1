@@ -1,11 +1,7 @@
-/**
- * Currency and financial arithmetic helpers.
- * Guarantees zero floating-point imprecision by computing totals in integer minor units (paise).
- * Formats according to the Indian numbering system (e.g. ₹1,25,000.00).
- */
+import type { Currency } from '@/types/api';
 
 /**
- * Converts a decimal string or number to integer paise (1 INR = 100 paise)
+ * Converts a decimal string or number to integer minor units
  * using string parsing to eliminate float rounding errors.
  */
 export function toMinorUnits(amount: string | number): bigint {
@@ -21,7 +17,7 @@ export function toMinorUnits(amount: string | number): bigint {
 }
 
 /**
- * Converts integer minor units (paise) back to a standard decimal string (e.g. "125.50").
+ * Converts integer minor units back to a standard decimal string (e.g. "125.50").
  */
 export function fromMinorUnits(minorUnits: bigint): string {
   const isNegative = minorUnits < 0n;
@@ -59,18 +55,15 @@ export function calculateTotalAmount(
   return fromMinorUnits(totalMinor);
 }
 
-const inrFormatter = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+const currencyFormatters = {
+  GBP: new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }),
+  INR: new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }),
+};
 
-/**
- * Formats any amount string or number to Indian Rupee standard format (e.g. "₹250.00").
- */
-export function formatINR(amount: string | number): string {
-  const minor = toMinorUnits(amount);
-  const decimalNumber = Number(minor) / 100;
-  return inrFormatter.format(decimalNumber);
+export function formatMoney(amount: string | number, currency: Currency = 'GBP'): string {
+  return currencyFormatters[currency].format(Number(toMinorUnits(amount)) / 100);
+}
+
+export function formatGBP(amount: string | number): string {
+  return formatMoney(amount);
 }

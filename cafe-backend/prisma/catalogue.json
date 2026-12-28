@@ -1,0 +1,50 @@
+[
+  {
+    "key": "espresso-bar",
+    "name": "Espresso Bar",
+    "image": "/kiln/espresso.webp",
+    "items": [
+      { "id": "c7423aa0-8be7-42c9-8011-000000000001", "name": "House Double Espresso", "description": "A double shot with cocoa and orange peel notes.", "price": "2.60", "image": "/kiln/espresso.webp" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000002", "name": "Americano", "description": "House espresso lengthened with hot water.", "price": "2.90", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000003", "name": "Flat White", "description": "A double shot folded through silky steamed milk.", "price": "3.50", "image": "/kiln/latte.webp" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000004", "name": "Cappuccino", "description": "Espresso with a thick layer of microfoam and a dusting of cocoa.", "price": "3.50", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000005", "name": "Cortado", "description": "Equal parts house espresso and warm milk.", "price": "3.20", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000006", "name": "Caffè Latte", "description": "A mellow double espresso with steamed milk.", "price": "3.70", "image": "" }
+    ]
+  },
+  {
+    "key": "iced-and-filter",
+    "name": "Iced & Filter",
+    "image": "/kiln/cold-brew.webp",
+    "items": [
+      { "id": "c7423aa0-8be7-42c9-8011-000000000007", "name": "House Cold Brew", "description": "Slow-steeped coffee served over ice with a soft cocoa finish.", "price": "3.90", "image": "/kiln/cold-brew.webp" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000008", "name": "Iced Latte", "description": "House espresso poured over cold milk and ice.", "price": "4.00", "image": "/kiln/iced-latte.webp" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000009", "name": "Batch Filter", "description": "A freshly brewed cup from our rotating filter selection.", "price": "3.10", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000010", "name": "Single-Origin Pour-Over", "description": "A hand-brewed filter coffee with a clear, bright finish.", "price": "4.20", "image": "" }
+    ]
+  },
+  {
+    "key": "house-specials",
+    "name": "House Specials",
+    "image": "/kiln/iced-latte.webp",
+    "items": [
+      { "id": "c7423aa0-8be7-42c9-8011-000000000011", "name": "Brown Sugar Oat Latte", "description": "Espresso, oat milk and dark brown sugar syrup.", "price": "4.40", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000012", "name": "Dark Chocolate Mocha", "description": "House espresso with dark chocolate and steamed milk.", "price": "4.30", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000013", "name": "Honey & Sea Salt Latte", "description": "A mellow latte with a little honey and a pinch of sea salt.", "price": "4.50", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000014", "name": "Caramel Affogato", "description": "Vanilla gelato with a double espresso and salted caramel.", "price": "4.80", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000015", "name": "Spiced Chai", "description": "Black tea, cardamom, cinnamon and ginger with steamed milk.", "price": "3.80", "image": "" }
+    ]
+  },
+  {
+    "key": "bakery",
+    "name": "Bakery",
+    "image": "/kiln/pastry.webp",
+    "items": [
+      { "id": "c7423aa0-8be7-42c9-8011-000000000016", "name": "Butter Croissant", "description": "Flaky layers of pastry made with cultured butter.", "price": "3.10", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000017", "name": "Almond Croissant", "description": "A twice-baked croissant filled with almond frangipane.", "price": "3.80", "image": "/kiln/pastry.webp" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000018", "name": "Pain au Chocolat", "description": "Buttery pastry wrapped around two batons of dark chocolate.", "price": "3.50", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000019", "name": "Orange & Almond Cake", "description": "A soft almond sponge with fresh orange zest.", "price": "4.10", "image": "" },
+      { "id": "c7423aa0-8be7-42c9-8011-000000000020", "name": "Dark Chocolate Cookie", "description": "Soft-centred with dark chocolate and flaky sea salt.", "price": "2.80", "image": "" }
+    ]
+  }
+]

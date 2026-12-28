@@ -4,6 +4,7 @@
  */
 
 export type Role = 'CUSTOMER' | 'ADMIN';
+export type Currency = 'GBP' | 'INR';
 
 export type MenuAvailability = 'AVAILABLE' | 'UNAVAILABLE';
 
@@ -56,6 +57,7 @@ export interface Order {
   userId: string;
   /** Serialized Decimal */
   totalAmount: string;
+  currency?: Currency;
   status: OrderStatus;
   items: OrderItem[];
   createdAt: string;
@@ -65,7 +67,7 @@ export interface Order {
 export interface Reservation {
   id: string;
   userId: string | null;
-  /** ISO string instant in UTC representing scheduled Asia/Kolkata date/time */
+  /** ISO string instant in UTC for a booking at the café */
   reservationDateTime: string;
   guestCount: number;
   status: ReservationStatus;

@@ -187,6 +187,7 @@ export function LoginPage() {
           Don't have an account?{' '}
           <Link
             to="/register"
+              state={location.state ?? (searchParams.get('from') ? { from: { pathname: searchParams.get('from') } } : undefined)}
             className="font-bold text-brand-primary hover:text-brand-hover hover:underline outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
           >
             Create account

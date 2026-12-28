@@ -7,7 +7,7 @@ import type { CreateOrderInput } from './schemas.js';
 export async function createOrder(db: PrismaClient, userId: string, input: CreateOrderInput) {
   return db.$transaction(async (tx) => {
     const requestedIds = input.items.map((item) => item.menuItemId);
-    const menuItems = await tx.menuItem.findMany({ where: { id: { in: requestedIds } } });
+    const menuItems = await tx.menuItem.findMany({ where: { id: { in: requestedIds }, currency: 'GBP' } });
     const byId = new Map(menuItems.map((item) => [item.id, item]));
 
     const missingIds = requestedIds.filter((id) => !byId.has(id));

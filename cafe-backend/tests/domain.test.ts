@@ -3,7 +3,7 @@ import { registerSchema, loginSchema } from '../src/modules/auth/schemas.js';
 import { createOrderSchema } from '../src/modules/orders/schemas.js';
 import { createReservationSchema } from '../src/modules/reservations/schemas.js';
 import { decimalToMinorUnits, minorUnitsToDecimal, calculateLineTotal } from '../src/lib/money.js';
-import { canCancelOrder, canCancelReservation, indiaLocalDateTimeToUtc } from '../src/lib/time.js';
+import { canCancelOrder, canCancelReservation, londonLocalDateTimeToUtc } from '../src/lib/time.js';
 
 describe('authentication validation', () => {
   it('accepts valid registration and normalizes email', () => {
@@ -65,7 +65,7 @@ describe('reservation input validation', () => {
     expect(createReservationSchema.safeParse({ reservationDateTime: '2027-01-15T19:30', guestCount: 7 }).success).toBe(false);
   });
 
-  it('requires the Asia/Kolkata wall-clock format', () => {
+  it('requires the Europe/London wall-clock format', () => {
     expect(createReservationSchema.safeParse({ reservationDateTime: '2027-01-15T19:30:00Z', guestCount: 2 }).success).toBe(false);
   });
 });
@@ -112,13 +112,16 @@ describe('server-enforced cancellation boundaries', () => {
   });
 });
 
-describe('Asia/Kolkata date-time conversion', () => {
-  it('converts Indian local time to the correct UTC instant', () => {
-    expect(indiaLocalDateTimeToUtc('2027-01-15T19:30').toISOString()).toBe('2027-01-15T14:00:00.000Z');
+describe('Europe/London date-time conversion', () => {
+  it('converts both UK winter and summer wall-clock times', () => {
+    expect(londonLocalDateTimeToUtc('2027-01-15T19:30').toISOString()).toBe('2027-01-15T19:30:00.000Z');
+    expect(londonLocalDateTimeToUtc('2027-07-15T19:30').toISOString()).toBe('2027-07-15T18:30:00.000Z');
   });
 
   it('rejects impossible calendar dates and invalid clock times', () => {
-    expect(() => indiaLocalDateTimeToUtc('2027-02-30T19:30')).toThrow();
-    expect(() => indiaLocalDateTimeToUtc('2027-01-15T24:00')).toThrow();
+    expect(() => londonLocalDateTimeToUtc('2027-02-30T19:30')).toThrow();
+    expect(() => londonLocalDateTimeToUtc('2027-01-15T24:00')).toThrow();
+    expect(() => londonLocalDateTimeToUtc('2027-03-28T01:30')).toThrow();
+    expect(() => londonLocalDateTimeToUtc('2027-10-31T01:30')).toThrow();
   });
 });

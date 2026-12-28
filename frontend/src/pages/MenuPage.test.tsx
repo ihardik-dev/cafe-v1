@@ -16,7 +16,7 @@ const mockItems: MenuItem[] = [
     id: 'item-1',
     name: 'Cortado',
     description: 'Equal parts espresso and warm silky milk.',
-    price: '180.00',
+    price: '3.20',
     image: '',
     availability: 'AVAILABLE',
     categoryId: 'cat-1',
@@ -28,7 +28,7 @@ const mockItems: MenuItem[] = [
     id: 'item-2',
     name: 'Almond Croissant',
     description: 'Flaky pastry filled with rich almond cream.',
-    price: '240.00',
+    price: '3.80',
     image: '',
     availability: 'AVAILABLE',
     categoryId: 'cat-2',
@@ -66,7 +66,7 @@ describe('MenuPage component', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Menu Offerings', level: 1 })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'The menu.', level: 1 })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Espresso Bar', level: 2 })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Fresh Bakery', level: 2 })).toBeInTheDocument();
       expect(screen.getByText('Cortado')).toBeInTheDocument();
@@ -74,7 +74,7 @@ describe('MenuPage component', () => {
     });
   });
 
-  it('renders an empty state when a category has no items', async () => {
+  it('shows the house menu when the ordering catalogue is empty', async () => {
     vi.spyOn(menuApi, 'getCategories').mockResolvedValue([
       { id: 'cat-empty', name: 'Seasonal Brews', createdAt: '', updatedAt: '' },
     ]);
@@ -89,7 +89,8 @@ describe('MenuPage component', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/no items in this category yet/i)).toBeInTheDocument();
+      expect(screen.getByText(/online ordering is currently unavailable/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Caramel Affogato' })).toBeInTheDocument();
     });
   });
 });

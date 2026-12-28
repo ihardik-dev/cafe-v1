@@ -17,6 +17,11 @@ enum MenuAvailability {
   UNAVAILABLE
 }
 
+enum Currency {
+  GBP
+  INR
+}
+
 enum OrderStatus {
   CONFIRMED
   CANCELLED
@@ -54,6 +59,7 @@ model MenuItem {
   name         String           @db.VarChar(120)
   description  String           @db.Text
   price        Decimal          @db.Decimal(10, 2)
+  currency     Currency         @default(GBP)
   image        String           @db.Text
   availability MenuAvailability @default(AVAILABLE)
   categoryId   String           @db.Uuid
@@ -71,6 +77,7 @@ model Order {
   userId      String      @db.Uuid
   user        User        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   totalAmount Decimal     @db.Decimal(14, 2)
+  currency    Currency    @default(GBP)
   status      OrderStatus @default(CONFIRMED)
   items       OrderItem[]
   createdAt   DateTime    @default(now()) @db.Timestamptz(3)

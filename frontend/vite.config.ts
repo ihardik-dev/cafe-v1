@@ -14,5 +14,6 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    fs: { allow: [__dirname, path.resolve(__dirname, '../cafe-backend/prisma/catalogue.json')] },
   },
 });

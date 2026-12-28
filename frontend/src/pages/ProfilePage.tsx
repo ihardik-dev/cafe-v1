@@ -5,7 +5,7 @@ import { useAuthStore } from '@/features/auth/authStore';
 import { useToast } from '@/components/ui/ToastContext';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { formatInIST } from '@/lib/datetime';
+import { formatCafeTime } from '@/lib/datetime';
 import {
   User as UserIcon,
   Mail,
@@ -141,7 +141,7 @@ export function ProfilePage() {
               Member Since
             </span>
             <p className="text-sm font-semibold text-content-primary mt-1">
-              {user.createdAt ? formatInIST(user.createdAt, 'dd MMMM yyyy') : 'Recently joined'}
+              {user.createdAt ? formatCafeTime(user.createdAt, 'dd MMMM yyyy') : 'Recently joined'}
             </p>
           </div>
 

@@ -3,15 +3,24 @@ import { loadConfig } from '../src/config.js';
 import { createPrismaClient } from '../src/lib/prisma.js';
 import { hashPassword } from '../src/lib/password.js';
 
-const categories = ['Coffee', 'Tea', 'Cold Beverages', 'Snacks', 'Desserts'] as const;
+import catalogue from './catalogue.json' with { type: 'json' };
 
 async function main(): Promise<void> {
   const config = loadConfig();
   const db = createPrismaClient(config);
   try {
-    for (const name of categories) {
-      await db.category.upsert({ where: { name }, update: {}, create: { name } });
-    }
+    await db.$transaction(async (tx) => {
+      for (const { name, items } of catalogue) {
+        const category = await tx.category.upsert({ where: { name }, update: {}, create: { name } });
+        for (const item of items) {
+          await tx.menuItem.upsert({
+            where: { id: item.id },
+            update: {},
+            create: { ...item, categoryId: category.id },
+          });
+        }
+      }
+    });
 
     const hashedPassword = await hashPassword(config.ADMIN_PASSWORD);
     const existingAdmin = await db.user.findFirst({
@@ -31,7 +40,7 @@ async function main(): Promise<void> {
       await db.user.create({ data: adminData });
     }
 
-    console.info(`Seed complete: ${categories.length} categories and the configured admin account are ready.`);
+    console.info(`Seed complete: ${catalogue.length} categories and the configured admin account are ready.`);
   } finally {
     await db.$disconnect();
   }

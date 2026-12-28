@@ -10,7 +10,7 @@ A TypeScript modular-monolith backend for the cafe website. It uses Fastify, Pos
 - Frontend-only cart: there is deliberately no cart table or cart API.
 - Authenticated demonstration orders. Prices are re-read from PostgreSQL, unavailable/deleted items are rejected, totals are computed server-side in minor currency units, and order-item names/prices are snapshots.
 - Customer-owned order history and cancellation for at most 60 seconds after server-side `createdAt`.
-- Authenticated reservations with Asia/Kolkata input interpretation, guest count 1–6, future-date validation, customer-owned history, and cancellation only when at least 24 hours remain.
+- Authenticated reservations with Europe/London input interpretation, guest count 1–6, future-date validation, customer-owned history, and cancellation only when at least 24 hours remain.
 - Swagger UI at `/docs`, health endpoint at `/health`, request logging with sensitive-value redaction, and login/registration rate limits.
 
 
@@ -63,7 +63,9 @@ Stop the services with `docker compose down`. The named PostgreSQL volume is ret
 
 The Prisma schema contains exactly these seven models: `User`, `Category`, `MenuItem`, `Order`, `OrderItem`, `Reservation`, and `Table`. The initial SQL migration is in `prisma/migrations/20261109000000_init/`.
 
-Seeding creates the five requested categories (`Coffee`, `Tea`, `Cold Beverages`, `Snacks`, `Desserts`) and upserts one admin identity using `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. No menu items or prices are invented. The seed is idempotent and updates the existing seeded admin (including its email) when run again with changed environment credentials.
+Seeding creates the four Kiln & Crema categories and the 20-item GBP menu from `prisma/catalogue.json`. Each seeded item has a stable ID. Re-running the seed preserves edits to existing menu items and updates the configured admin identity using `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+
+The public catalogue and new orders use GBP. Historical INR orders retain their original currency.
 
 ## API outline
 
@@ -93,7 +95,7 @@ Send JWTs as `Authorization: Bearer <token>`. Admins are permitted only on menu/
 
 ### Reservation date/time format
 
-`reservationDateTime` is accepted as `YYYY-MM-DDTHH:mm` and interpreted as Asia/Kolkata local time (UTC+05:30). For example, `2027-01-15T19:30` means 7:30 PM in India. The API stores the corresponding instant in PostgreSQL.
+`reservationDateTime` is accepted as `YYYY-MM-DDTHH:mm` and interpreted as UK local time. The API accounts for daylight saving, rejects times in the skipped or repeated hour at a clock change, and stores the corresponding UTC instant in PostgreSQL.
 
 ### Order payload
 
@@ -124,7 +126,7 @@ npm test
 npm run build
 ```
 
-The Vitest suite exercises validation, money arithmetic, India-local datetime parsing, cancellation boundary rules, API auth/RBAC/response behavior, and mocked service-level database interactions. The PostgreSQL integration tests are enabled when `TEST_DATABASE_URL` points to a dedicated database with migrations already applied (for example, apply migrations with `DATABASE_URL="$TEST_DATABASE_URL" npm run db:deploy` before running `TEST_DATABASE_URL="$TEST_DATABASE_URL" npm test`); otherwise those two integration tests are skipped. The `/health` endpoint checks the actual configured database connection.
+The Vitest suite exercises validation, money arithmetic, UK-local datetime parsing, cancellation boundary rules, API auth/RBAC/response behavior, and mocked service-level database interactions. The PostgreSQL integration tests are enabled when `TEST_DATABASE_URL` points to a dedicated database with migrations already applied (for example, apply migrations with `DATABASE_URL="$TEST_DATABASE_URL" npm run db:deploy` before running `TEST_DATABASE_URL="$TEST_DATABASE_URL" npm test`); otherwise those two integration tests are skipped. The `/health` endpoint checks the actual configured database connection.
 
 ## Response conventions
 

@@ -32,11 +32,11 @@ describe('MenuItemCard component', () => {
     useCartStore.getState().clear();
   });
 
-  it('renders item details, description, and formatted INR price', () => {
+  it('renders item details, description, and formatted GBP price', () => {
     renderCard();
     expect(screen.getByText('Caramel Macchiato')).toBeInTheDocument();
     expect(screen.getByText(/Freshly steamed milk with vanilla/i)).toBeInTheDocument();
-    expect(screen.getByText('₹280.00')).toBeInTheDocument();
+    expect(screen.getByText('£280.00')).toBeInTheDocument();
   });
 
   it('adds item to cart store when "Add" button is clicked', async () => {

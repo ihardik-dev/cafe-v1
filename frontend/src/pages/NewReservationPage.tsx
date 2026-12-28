@@ -42,9 +42,9 @@ export function NewReservationPage() {
         {booking ? (
           <div role="status" className="mt-4 space-y-2">
             <p className="font-semibold">Your table is confirmed.</p>
-            <p>{new Date(booking.reservationDateTime).toLocaleString('en-IN', {
-              timeZone: 'Asia/Kolkata', dateStyle: 'long', timeStyle: 'short',
-            })} IST · {booking.guestCount} guest{booking.guestCount === 1 ? '' : 's'}</p>
+            <p>{new Date(booking.reservationDateTime).toLocaleString('en-GB', {
+              timeZone: 'Europe/London', dateStyle: 'long', timeStyle: 'short',
+            })} UK time · {booking.guestCount} guest{booking.guestCount === 1 ? '' : 's'}</p>
             <p className="break-all text-sm">Booking reference {booking.id}</p>
           </div>
         ) : (
@@ -59,7 +59,7 @@ export function NewReservationPage() {
                 </label>
               </>
             )}
-            <label className="block">Date and time (IST)
+            <label className="block">Date and time (UK local time)
               <input name="reservationDateTime" type="datetime-local" required className={inputClass} />
             </label>
             <label className="block">Party size

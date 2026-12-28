@@ -1,27 +1,37 @@
-import { useParams, Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { getOrder } from '@/api/orders';
+import { useAuthStore } from '@/features/auth/authStore';
+import { calculateLineTotal, formatMoney } from '@/lib/money';
+import { formatCafeTime } from '@/lib/datetime';
 
 export function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const customerId = useAuthStore((state) => state.user?.id);
+  const { data: order, isPending, isError, refetch } = useQuery({
+    queryKey: ['orders', customerId, id], queryFn: () => getOrder(id!), enabled: !!id,
+  });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <Link
-        to="/orders"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-content-secondary hover:text-brand-primary mb-6"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to Orders</span>
-      </Link>
-      <div className="rounded-2xl border border-border-normal bg-surface-primary p-8 shadow-beautiful-sm text-center">
-        <h1 className="text-xl font-bold text-content-primary">Order Receipt</h1>
-        <p className="mt-2 text-xs text-content-secondary">
-          Order ID: <code className="bg-surface-secondary px-1.5 py-0.5 rounded">{id}</code>
-        </p>
-        <p className="mt-4 text-xs text-content-tertiary">
-          (Order snapshot and cancellation countdown will be activated in Phase 6).
-        </p>
-      </div>
+    <div className="kc-shell kc-order-page">
+      <Link to="/orders" className="kc-text-link"><ArrowLeft size={16} aria-hidden="true" /> Order history</Link>
+      <h1>Order <em>receipt.</em></h1>
+      {isPending && <p role="status">Loading receipt…</p>}
+      {isError && <p role="alert">The receipt could not be loaded. <button type="button" className="kc-text-link" onClick={() => void refetch()}>Try again</button></p>}
+      {order && <>
+        <p>{formatCafeTime(order.createdAt)} · {order.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled'}</p>
+        <p className="kc-order-reference">Reference {order.id}</p>
+        <ul className="kc-receipt-items">
+          {order.items.map((item) => (
+            <li className="kc-basket-line" key={item.id}>
+              <span>{item.quantity} × {item.itemName}</span>
+              <span>{formatMoney(calculateLineTotal(item.price, item.quantity), order.currency)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="kc-basket-line"><strong>Total</strong><strong>{formatMoney(order.totalAmount, order.currency)}</strong></div>
+      </>}
     </div>
   );
 }

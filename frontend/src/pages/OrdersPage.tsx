@@ -1,29 +1,32 @@
+import { useQuery } from '@tanstack/react-query';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Package } from 'lucide-react';
+import { getOrders } from '@/api/orders';
+import { useAuthStore } from '@/features/auth/authStore';
+import { formatCafeTime } from '@/lib/datetime';
+import { formatMoney } from '@/lib/money';
 
 export function OrdersPage() {
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-content-primary">Order History</h1>
-        <Link to="/menu">
-          <Button variant="primary" size="sm">
-            Place New Order
-          </Button>
-        </Link>
-      </div>
+  const customerId = useAuthStore((state) => state.user?.id);
+  const { data, isPending, isError, refetch } = useQuery({ queryKey: ['orders', customerId], queryFn: getOrders });
 
-      <div className="rounded-2xl border border-border-normal bg-surface-primary p-8 text-center shadow-beautiful-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-secondary text-brand-primary mb-3">
-          <Package className="h-6 w-6" />
-        </div>
-        <p className="text-sm font-semibold text-content-primary">No Previous Orders Yet</p>
-        <p className="mt-1 text-xs text-content-secondary">
-          Your orders with a 60-second cancellation window will appear here. (Implemented in Phase
-          6).
-        </p>
-      </div>
+  return (
+    <div className="kc-shell kc-order-page">
+      <h1>Order <em>history.</em></h1>
+      {isPending && <p role="status">Loading orders…</p>}
+      {isError && <p role="alert">Orders could not be loaded. <button type="button" className="kc-text-link" onClick={() => void refetch()}>Try again</button></p>}
+      {data?.length === 0 && <p>You haven’t placed an order yet.</p>}
+      {!!data?.length && <ul className="kc-receipts">
+        {data.map((order) => (
+          <li key={order.id}>
+            <Link to={`/orders/${order.id}`}>
+              <div><strong>{formatCafeTime(order.createdAt)}</strong><p>{order.items.map((item) => `${item.quantity} × ${item.itemName}`).join(', ')}</p></div>
+              <div><strong>{formatMoney(order.totalAmount, order.currency)}</strong><span>{order.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled'}</span></div>
+            </Link>
+          </li>
+        ))}
+      </ul>}
+      <Link className="kc-text-link" to="/menu">Browse the menu <ArrowUpRight size={16} aria-hidden="true" /></Link>
     </div>
   );
 }

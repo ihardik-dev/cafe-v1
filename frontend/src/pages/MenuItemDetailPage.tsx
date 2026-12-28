@@ -3,8 +3,9 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getMenuItem } from '@/api/menu';
 import type { MenuItem } from '@/types/api';
-import { formatINR } from '@/lib/money';
+import { formatGBP } from '@/lib/money';
 import { getProductImageUrl } from '@/lib/productImage';
+import { menuCategoryKey } from '@/data/houseMenu';
 import { useCartStore } from '@/features/cart/cartStore';
 import { useToast } from '@/components/ui/ToastContext';
 import { Button } from '@/components/ui/Button';
@@ -137,7 +138,7 @@ export function MenuItemDetailPage() {
               </li>
               <li>
                 <Link
-                  to={`/menu?category=${item.category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  to={`/menu?category=${menuCategoryKey(item.category.name)}`}
                   className="hover:text-brand-primary min-h-touch flex items-center"
                 >
                   {item.category.name}
@@ -200,7 +201,7 @@ export function MenuItemDetailPage() {
 
             <div className="mt-3 flex items-baseline gap-3">
               <span className="font-mono text-2xl sm:text-3xl font-extrabold text-content-primary">
-                {formatINR(item.price)}
+                {formatGBP(item.price)}
               </span>
               <span className="text-xs text-content-tertiary font-medium">
                 inclusive of all taxes

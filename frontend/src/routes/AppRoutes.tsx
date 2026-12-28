@@ -12,6 +12,8 @@ import { ScrollToTop } from './ScrollToTop';
 // Route-level code splitting via React.lazy
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const MenuPage = lazy(() => import('@/pages/MenuPage'));
+const StoryPage = lazy(() => import('@/pages/StoryPage'));
+const VisitPage = lazy(() => import('@/pages/VisitPage'));
 const MenuItemDetailPage = lazy(() => import('@/pages/MenuItemDetailPage'));
 const CartPage = lazy(() => import('@/pages/CartPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
@@ -49,6 +51,8 @@ export function AppRoutes() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
+            <Route path="/story" element={<StoryPage />} />
+            <Route path="/visit" element={<VisitPage />} />
             <Route path="/menu/:id" element={<MenuItemDetailPage />} />
             <Route path="/cart" element={<CartPage />} />
 

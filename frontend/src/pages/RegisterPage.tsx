@@ -76,7 +76,7 @@ export function RegisterPage() {
       } catch {
         // Fallback if auto-login encounters an issue
         showToast('Account created. Please log in with your credentials.', 'success');
-        navigate('/login', { replace: true });
+        navigate('/login', { replace: true, state: location.state });
       }
     } catch (err: unknown) {
       if (err instanceof ApiError) {
@@ -187,6 +187,7 @@ export function RegisterPage() {
           Already registered?{' '}
           <Link
             to="/login"
+              state={location.state}
             className="font-bold text-brand-primary hover:text-brand-hover hover:underline outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
           >
             Log in instead

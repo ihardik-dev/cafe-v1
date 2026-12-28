@@ -55,12 +55,12 @@ describe('order service', () => {
 });
 
 describe('reservation service', () => {
-  it('stores the cafe-local date/time as an Asia/Kolkata instant', async () => {
+  it('stores the cafe-local date/time as a UK local time', async () => {
     const create = vi.fn(async ({ data }: { data: { reservationDateTime: Date } }) => data);
-    const db = fakeDb({ reservation: { create } });
+    const db = fakeDb({ reservation: { create, findFirst: vi.fn().mockResolvedValue(null) } });
     const now = new Date('2027-01-01T00:00:00.000Z');
     const result = await createReservation(db, 'customer-1', { reservationDateTime: '2027-01-15T19:30', guestCount: 3 }, now);
-    expect(result.reservationDateTime.toISOString()).toBe('2027-01-15T14:00:00.000Z');
+    expect(result.reservationDateTime.toISOString()).toBe('2027-01-15T19:30:00.000Z');
     expect(create).toHaveBeenCalledOnce();
   });
 
@@ -127,7 +127,7 @@ describe('category and menu services', () => {
     const findMany = vi.fn().mockResolvedValue([]);
     const db = fakeDb({ menuItem: { findMany } });
     await listPublicMenu(db, 'category-1');
-    expect(findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { availability: 'AVAILABLE', categoryId: 'category-1' } }));
+    expect(findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { availability: 'AVAILABLE', currency: 'GBP', categoryId: 'category-1' } }));
   });
 
   it('requires a real category before creating a menu item', async () => {

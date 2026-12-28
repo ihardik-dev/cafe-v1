@@ -8,14 +8,14 @@ type MenuItemUpdate = z.infer<typeof menuItemUpdateSchema>;
 
 export async function listPublicMenu(db: PrismaClient, categoryId?: string) {
   return db.menuItem.findMany({
-    where: { availability: 'AVAILABLE', ...(categoryId ? { categoryId } : {}) },
+    where: { availability: 'AVAILABLE', currency: 'GBP', ...(categoryId ? { categoryId } : {}) },
     include: { category: true },
     orderBy: [{ category: { name: 'asc' } }, { name: 'asc' }],
   });
 }
 
 export async function getPublicMenuItem(db: PrismaClient, id: string) {
-  const item = await db.menuItem.findFirst({ where: { id, availability: 'AVAILABLE' }, include: { category: true } });
+  const item = await db.menuItem.findFirst({ where: { id, availability: 'AVAILABLE', currency: 'GBP' }, include: { category: true } });
   if (!item) throw new AppError(404, 'Available menu item not found');
   return item;
 }

@@ -12,7 +12,7 @@ const reservationRoutes: FastifyPluginAsync = async (app) => {
     preHandler: [authenticate, authorize('CUSTOMER')],
     schema: {
       tags: ['Reservations'], summary: 'Create a confirmed cafe reservation', security: [{ bearerAuth: [] }],
-      body: { type: 'object', additionalProperties: false, required: ['reservationDateTime', 'guestCount'], properties: { reservationDateTime: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$', description: 'Cafe-local time in Asia/Kolkata, YYYY-MM-DDTHH:mm' }, guestCount: { type: 'integer', minimum: 1, maximum: 6 } } },
+      body: { type: 'object', additionalProperties: false, required: ['reservationDateTime', 'guestCount'], properties: { reservationDateTime: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$', description: 'Cafe-local time in Europe/London, YYYY-MM-DDTHH:mm' }, guestCount: { type: 'integer', minimum: 1, maximum: 6 } } },
     },
   }, createReservationController);
 

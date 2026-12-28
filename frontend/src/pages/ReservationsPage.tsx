@@ -9,7 +9,7 @@ export function ReservationsPage() {
         <div>
           <h1 className="text-2xl font-bold text-content-primary">Table Bookings</h1>
           <p className="text-xs text-content-secondary">
-            All times scheduled in Asia/Kolkata (IST)
+            All times scheduled in UK local time
           </p>
         </div>
         <Link to="/reservations/new">

@@ -4,11 +4,12 @@ import {
   fromMinorUnits,
   calculateLineTotal,
   calculateTotalAmount,
-  formatINR,
+  formatGBP,
+  formatMoney,
 } from './money';
 
-describe('money arithmetic and INR formatting', () => {
-  it('converts decimal string and numbers to integer minor units (paise) without float drift', () => {
+describe('money arithmetic and currency formatting', () => {
+  it('converts decimal string and numbers to integer minor units without float drift', () => {
     expect(toMinorUnits('125.50')).toBe(12550n);
     expect(toMinorUnits('0.10')).toBe(10n);
     expect(toMinorUnits('0.20')).toBe(20n);
@@ -37,8 +38,9 @@ describe('money arithmetic and INR formatting', () => {
     expect(calculateTotalAmount(items)).toBe('541.75');
   });
 
-  it('formats amounts in Indian Rupee format (INR)', () => {
-    const formatted = formatINR('125000.50');
+  it('formats the UK menu and preserves legacy order currency', () => {
+    expect(formatGBP('125000.50')).toBe('£125,000.50');
+    const formatted = formatMoney('125000.50', 'INR');
     // Checks that the formatted string includes the rupee symbol and standard grouping
     expect(formatted).toContain('₹');
     expect(formatted).toContain('1,25,000.50');

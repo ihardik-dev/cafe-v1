@@ -13,22 +13,21 @@ function renderVisitBlock() {
 }
 
 describe('VisitBlock component', () => {
-  it('renders section with id="visit" for in-page anchor navigation', () => {
-    const { container } = renderVisitBlock();
-    const visitSection = container.querySelector('#visit');
+  it('labels the visiting details region', () => {
+    renderVisitBlock();
+    const visitSection = screen.getByRole('region', { name: 'Visiting details' });
     expect(visitSection).toBeInTheDocument();
   });
 
-  it('renders location address, opening hours, and contact phone from siteConfig', () => {
+  it('renders location address and opening hours from siteConfig', () => {
     renderVisitBlock();
-    expect(screen.getByText(siteConfig.address)).toBeInTheDocument();
-    expect(screen.getByText(siteConfig.openingHoursIST)).toBeInTheDocument();
-    expect(screen.getByText(siteConfig.phone)).toBeInTheDocument();
+    expect(screen.getByText(siteConfig.address || 'Address to be announced')).toBeInTheDocument();
+    expect(screen.getByText(siteConfig.openingHours || 'Hours to be announced')).toBeInTheDocument();
   });
 
   it('renders "Reserve a Table" button linking to /reservations/new', () => {
     renderVisitBlock();
-    const reserveBtn = screen.getByRole('button', { name: /reserve a table/i });
+    const reserveBtn = screen.getByRole('link', { name: /reserve a table/i });
     expect(reserveBtn).toBeInTheDocument();
     const link = reserveBtn.closest('a');
     expect(link).toHaveAttribute('href', '/reservations/new');

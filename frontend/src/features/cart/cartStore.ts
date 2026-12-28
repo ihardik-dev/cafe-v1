@@ -42,7 +42,7 @@ export const useCartStore = create<CartState>()(
         if (existingIndex > -1) {
           const existing = items[existingIndex]!;
           const newQty = Math.min(10, Math.max(1, existing.quantity + quantity));
-          updated = items.map((i, idx) => (idx === existingIndex ? { ...i, quantity: newQty } : i));
+          updated = items.map((i, idx) => (idx === existingIndex ? { ...i, ...item, quantity: newQty } : i));
         } else {
           const clampedQty = Math.min(10, Math.max(1, quantity));
           updated = [...items, { ...item, quantity: clampedQty }];
@@ -98,7 +98,7 @@ export const useCartStore = create<CartState>()(
       };
     },
     {
-      name: 'cafe_cart_storage',
+      name: 'kiln_crema_gbp_basket',
     },
   ),
 );

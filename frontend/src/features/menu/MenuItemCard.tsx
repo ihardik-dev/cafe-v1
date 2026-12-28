@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { MenuItem } from '@/types/api';
-import { formatINR } from '@/lib/money';
+import { formatGBP } from '@/lib/money';
 import { getProductImageUrl } from '@/lib/productImage';
 import { useCartStore } from '@/features/cart/cartStore';
 import { Button } from '@/components/ui/Button';
@@ -43,7 +43,7 @@ export function MenuItemCard({ item, className = '' }: MenuItemCardProps) {
 
   return (
     <article
-      aria-label={`${item.name}, ${formatINR(item.price)}`}
+      aria-label={`${item.name}, ${formatGBP(item.price)}`}
       className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border-normal bg-surface-primary shadow-beautiful-sm transition-all duration-300 hover:shadow-beautiful-md hover:-translate-y-0.5 ${
         !isAvailable ? 'opacity-75' : ''
       } ${className}`}
@@ -116,7 +116,7 @@ export function MenuItemCard({ item, className = '' }: MenuItemCardProps) {
             Price
           </span>
           <span className="font-mono text-base sm:text-lg font-extrabold text-content-primary">
-            {formatINR(item.price)}
+            {formatGBP(item.price)}
           </span>
         </div>
 

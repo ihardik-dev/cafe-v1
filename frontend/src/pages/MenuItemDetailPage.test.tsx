@@ -61,7 +61,7 @@ describe('MenuItemDetailPage component', () => {
         screen.getByRole('heading', { name: 'Single Origin Espresso', level: 1 }),
       ).toBeInTheDocument();
       expect(screen.getByText(/Notes of dark cherry, raw honey/i)).toBeInTheDocument();
-      expect(screen.getByText('₹210.00')).toBeInTheDocument();
+      expect(screen.getByText('£210.00')).toBeInTheDocument();
       expect(screen.getAllByText('Coffee')).toHaveLength(2);
     });
   });

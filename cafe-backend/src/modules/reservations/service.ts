@@ -1,10 +1,10 @@
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import { AppError } from '../../lib/errors.js';
-import { canCancelReservation, RESERVATION_CANCELLATION_WINDOW_MS, indiaLocalDateTimeToUtc } from '../../lib/time.js';
+import { canCancelReservation, RESERVATION_CANCELLATION_WINDOW_MS, londonLocalDateTimeToUtc } from '../../lib/time.js';
 import type { CreateGuestReservationInput, CreateReservationInput } from './schemas.js';
 
 export async function createReservation(db: PrismaClient, userId: string, input: CreateReservationInput, now = new Date()) {
-  const reservationDateTime = indiaLocalDateTimeToUtc(input.reservationDateTime);
+  const reservationDateTime = londonLocalDateTimeToUtc(input.reservationDateTime);
   if (reservationDateTime.getTime() <= now.getTime()) throw new AppError(400, 'Reservation date and time must be in the future');
   const existingReservation = await db.reservation.findFirst({
     where: {
@@ -61,7 +61,7 @@ export async function cancelCustomerReservation(db: PrismaClient, userId: string
 }
 
 export async function createGuestReservation(db: PrismaClient, input: CreateGuestReservationInput) {
-  const reservationDateTime = indiaLocalDateTimeToUtc(input.reservationDateTime);
+  const reservationDateTime = londonLocalDateTimeToUtc(input.reservationDateTime);
   if (reservationDateTime.getTime() <= Date.now()) {
     throw new AppError(400, 'Reservation date and time must be in the future');
   }

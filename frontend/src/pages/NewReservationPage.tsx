@@ -7,8 +7,15 @@ type Booking = { id: string; reservationDateTime: string; guestCount: number };
 export function NewReservationPage() {
   const signedIn = Boolean(localStorage.getItem(AUTH_TOKEN_KEY));
   const [booking, setBooking] = useState<Booking>();
+  const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  function fillDemoDetails() {
+    setGuestName('Jamie Taylor');
+    setGuestEmail('jamie.taylor@example.com');
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,7 +45,14 @@ export function NewReservationPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-12">
       <div className="rounded-2xl border border-border-normal bg-surface-primary p-6">
-        <h1 className="text-2xl font-bold">Reserve a table</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold">Reserve a table</h1>
+          {!signedIn && !booking && (
+            <Button type="button" variant="secondary" size="md" onClick={fillDemoDetails} disabled={submitting}>
+              Fill demo details
+            </Button>
+          )}
+        </div>
         {booking ? (
           <div role="status" className="mt-4 space-y-2">
             <p className="font-semibold">Your table is confirmed.</p>
@@ -48,14 +62,29 @@ export function NewReservationPage() {
             <p className="break-all text-sm">Booking reference {booking.id}</p>
           </div>
         ) : (
-          <form onSubmit={submit} className="mt-6 space-y-4">
+          <form autoComplete="off" onSubmit={submit} className="mt-6 space-y-4">
             {!signedIn && (
               <>
                 <label className="block">Name
-                  <input name="guestName" autoComplete="name" maxLength={100} required className={inputClass} />
+                  <input
+                    name="guestName"
+                    value={guestName}
+                    onChange={(event) => setGuestName(event.target.value)}
+                    maxLength={100}
+                    required
+                    className={inputClass}
+                  />
                 </label>
                 <label className="block">Email
-                  <input name="guestEmail" type="email" autoComplete="email" maxLength={254} required className={inputClass} />
+                  <input
+                    name="guestEmail"
+                    type="email"
+                    value={guestEmail}
+                    onChange={(event) => setGuestEmail(event.target.value)}
+                    maxLength={254}
+                    required
+                    className={inputClass}
+                  />
                 </label>
               </>
             )}

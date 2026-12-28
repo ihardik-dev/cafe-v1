@@ -4,6 +4,7 @@ import { featuredMenu } from '@/data/houseMenu';
 import { FeaturedCard } from '@/features/menu/HouseMenu';
 import { useCatalogue } from '@/features/menu/useCatalogue';
 import { siteConfig } from '@/config/site';
+import { CursorSmoke } from '@/features/home/CursorSmoke';
 
 export function HomePage() {
   const { data } = useCatalogue();
@@ -13,6 +14,7 @@ export function HomePage() {
       <section className="kc-hero" aria-labelledby="hero-heading">
         <img className="kc-hero-photo" src="/kiln/hero.webp" alt="" fetchPriority="high" />
         <span className="kc-hero-steam" aria-hidden="true" />
+        <CursorSmoke />
         <div className="kc-shell kc-hero-inner">
           <div className="kc-hero-copy">
             <p className="kc-kicker"><span /> Espresso bar & bakery</p>

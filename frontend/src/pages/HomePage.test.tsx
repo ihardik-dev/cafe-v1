@@ -20,6 +20,7 @@ describe('Kiln & Crema home page', () => {
     const featured = screen.getByRole('region', { name: 'House favourites' });
     expect(within(featured).getAllByRole('article')).toHaveLength(3);
     expect(within(featured).getByRole('heading', { name: 'Almond Croissant' })).toBeInTheDocument();
-    expect(container.querySelector('video, canvas')).toBeNull();
+    expect(container.querySelector('video')).toBeNull();
+    expect(hero.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
   });
 });

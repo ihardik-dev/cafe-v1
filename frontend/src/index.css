@@ -132,3 +132,15 @@ body {
     --border-normal: rgba(255, 255, 255, 0.7);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-enter {
+    position: relative;
+    animation: route-enter 650ms cubic-bezier(.25, .65, .35, 1) both;
+  }
+}
+
+@keyframes route-enter {
+  from { opacity: 0; top: 20px; }
+  to { opacity: 1; top: 0; }
+}

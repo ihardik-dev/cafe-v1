@@ -21,9 +21,14 @@ export function HomePage() {
             <p className="kc-kicker"><span /> Espresso bar & bakery</p>
             <h1 id="hero-heading">Kiln <em>&amp; Crema</em></h1>
             <p className="kc-hero-intro">Speciality coffee, hand-thrown cups and pastries from the morning counter.</p>
-            <Link className="kc-button" to="/menu">
-              View menu <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+            <div className="kc-hero-actions">
+              <Link className="kc-button" to="/menu">
+                View menu <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <Link className="kc-button kc-button-reserve" to="/reservations/new">
+                Plan a visit <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
           <a className="kc-discover" href="#favourites"><ArrowDown size={17} aria-hidden="true" /> House favourites</a>
         </div>

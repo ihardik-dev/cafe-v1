@@ -203,6 +203,21 @@
   transition: background .18s, color .18s;
 }
 .kc-button:hover { background: #f7c8a0; }
+.kc-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.kc-hero-actions .kc-button {
+  --button-base: var(--kc-copper);
+  --button-fill: #fff;
+  background: linear-gradient(var(--button-fill), var(--button-fill)) left center / 0% 100% no-repeat var(--button-base);
+  transition: background-size .7s ease-in-out;
+}
+.kc-hero-actions .kc-button-reserve {
+  --button-base: #eadbc7;
+  --button-fill: #91ad83;
+}
+.kc-hero-actions .kc-button:is(:hover, :focus-visible) { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .kc-hero-actions .kc-button { transition: none; }
+}
 .kc-button-outline { background: transparent; color: var(--kc-copper); border-color: var(--kc-copper); }
 .kc-button-outline:hover { color: #21140d; }
 .kc-text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--kc-copper); font-weight: 700; font-size: .87rem; width: fit-content; }

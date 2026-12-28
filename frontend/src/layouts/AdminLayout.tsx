@@ -1,4 +1,5 @@
-import { Outlet, Link, NavLink } from 'react-router-dom';
+import { PageOutlet } from '@/routes/PageOutlet';
+import { Link, NavLink } from 'react-router-dom';
 import { Coffee, LayoutDashboard, FolderTree, UtensilsCrossed, ArrowLeft } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
@@ -71,7 +72,7 @@ export function AdminLayout() {
 
         {/* Content Outlet */}
         <main className="flex-1 rounded-2xl border border-border-normal bg-surface-primary p-6 shadow-beautiful-sm min-h-[400px]">
-          <Outlet />
+          <PageOutlet />
         </main>
       </div>
     </div>

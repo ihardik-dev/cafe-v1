@@ -1,4 +1,5 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { PageOutlet } from '@/routes/PageOutlet';
+import { useLocation } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HealthStatusBadge } from '@/components/dev/HealthStatusBadge';
@@ -16,7 +17,7 @@ export function PublicLayout() {
         tabIndex={-1}
         className={`kc-main${isHome ? ' kc-main-home' : ''}`}
       >
-        <Outlet />
+        <PageOutlet />
       </main>
       <Footer />
       {import.meta.env.DEV && import.meta.env.VITE_SHOW_HEALTH_BADGE === 'true' && (

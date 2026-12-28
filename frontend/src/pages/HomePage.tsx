@@ -5,6 +5,7 @@ import { FeaturedCard } from '@/features/menu/HouseMenu';
 import { useCatalogue } from '@/features/menu/useCatalogue';
 import { siteConfig } from '@/config/site';
 import { CursorSmoke } from '@/features/home/CursorSmoke';
+import { CoffeeOrigin } from '@/features/home/CoffeeOrigin';
 
 export function HomePage() {
   const { data } = useCatalogue();
@@ -27,6 +28,8 @@ export function HomePage() {
           <a className="kc-discover" href="#favourites"><ArrowDown size={17} aria-hidden="true" /> House favourites</a>
         </div>
       </section>
+
+      <CoffeeOrigin />
 
       <section id="favourites" className="kc-section kc-shell" aria-labelledby="featured-heading">
         <div className="kc-section-heading">

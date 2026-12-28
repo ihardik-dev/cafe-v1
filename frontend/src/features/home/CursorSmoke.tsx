@@ -29,15 +29,15 @@ export function CursorSmoke() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const hero = canvas?.parentElement;
-    if (!canvas || !hero) return;
+    const home = canvas?.closest('main');
+    if (!canvas || !home) return;
     const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     let dispose: (() => void) | undefined;
 
     function update() {
       dispose?.();
       dispose = undefined;
-      if (!enabled.matches || !canvas || !hero) return;
+      if (!enabled.matches || !canvas || !home) return;
       const context = canvas.getContext('2d');
       if (!context) return;
       const amber = makePuff('188, 114, 62');
@@ -48,7 +48,7 @@ export function CursorSmoke() {
       let size = { width: 0, height: 0 };
 
       const resize = () => {
-        size = { width: hero.clientWidth, height: hero.clientHeight };
+        size = { width: canvas.clientWidth, height: canvas.clientHeight };
         const scale = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(size.width * scale);
         canvas.height = Math.round(size.height * scale);
@@ -73,8 +73,13 @@ export function CursorSmoke() {
 
       const move = (event: PointerEvent) => {
         if (event.pointerType !== 'mouse') return;
-        const bounds = hero.getBoundingClientRect();
-        const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() };
+        if (!(event.target instanceof Element) || event.target.closest(
+          'a, button, input, select, textarea, img, h1, h2, h3, p, .kc-origin-stack, .kc-card',
+        )) {
+          previous = undefined;
+          return;
+        }
+        const point = { x: event.clientX, y: event.clientY, time: performance.now() };
         const last = previous;
         const distance = last ? Math.hypot(point.x - last.x, point.y - last.y) : 0;
         if (last && distance < 6 && point.time - last.time < 30) return;
@@ -100,13 +105,13 @@ export function CursorSmoke() {
       const leave = () => { previous = undefined; };
       const observer = new ResizeObserver(resize);
       resize();
-      observer.observe(hero);
-      hero.addEventListener('pointermove', move, { passive: true });
-      hero.addEventListener('pointerleave', leave);
+      observer.observe(canvas);
+      home.addEventListener('pointermove', move, { passive: true });
+      home.addEventListener('pointerleave', leave);
       dispose = () => {
         observer.disconnect();
-        hero.removeEventListener('pointermove', move);
-        hero.removeEventListener('pointerleave', leave);
+        home.removeEventListener('pointermove', move);
+        home.removeEventListener('pointerleave', leave);
         if (frame !== undefined) cancelAnimationFrame(frame);
         context.clearRect(0, 0, size.width, size.height);
       };

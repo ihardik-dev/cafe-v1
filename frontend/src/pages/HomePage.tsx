@@ -12,10 +12,10 @@ export function HomePage() {
 
   return (
     <>
+      <CursorSmoke />
       <section className="kc-hero" aria-labelledby="hero-heading">
         <img className="kc-hero-photo" src="/kiln/hero.webp" alt="" fetchPriority="high" />
         <span className="kc-hero-steam" aria-hidden="true" />
-        <CursorSmoke />
         <div className="kc-shell kc-hero-inner">
           <div className="kc-hero-copy">
             <p className="kc-kicker"><span /> Espresso bar & bakery</p>

@@ -4,6 +4,9 @@ import { Button } from '@/components/ui/Button';
 
 type Booking = { id: string; reservationDateTime: string; guestCount: number };
 
+const hours = Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, '0'));
+const minutes = Array.from({ length: 60 }, (_, minute) => String(minute).padStart(2, '0'));
+
 export function NewReservationPage() {
   const signedIn = Boolean(localStorage.getItem(AUTH_TOKEN_KEY));
   const [booking, setBooking] = useState<Booking>();
@@ -21,8 +24,11 @@ export function NewReservationPage() {
     event.preventDefault();
     if (submitting) return;
     const form = new FormData(event.currentTarget);
+    const date = form.get('reservationDate');
+    const hour = form.get('reservationHour');
+    const minute = form.get('reservationMinute');
     const details = {
-      reservationDateTime: form.get('reservationDateTime'),
+      reservationDateTime: `${date}T${hour}:${minute}`,
       guestCount: Number(form.get('guestCount')),
     };
     setError('');
@@ -88,9 +94,25 @@ export function NewReservationPage() {
                 </label>
               </>
             )}
-            <label className="block">Date and time (UK local time)
-              <input name="reservationDateTime" type="datetime-local" required className={inputClass} />
+            <label className="block">Date
+              <input name="reservationDate" type="date" required className={inputClass} />
             </label>
+            <fieldset>
+              <legend>Time (UK local time)</legend>
+              <div className="mt-1 grid grid-cols-2 gap-3">
+                <label className="text-sm">Hour
+                  <select name="reservationHour" defaultValue="" required className={inputClass}>
+                    <option value="" disabled>Select hour</option>
+                    {hours.map((hour) => <option key={hour} value={hour}>{hour}</option>)}
+                  </select>
+                </label>
+                <label className="text-sm">Minute
+                  <select name="reservationMinute" defaultValue="00" required className={inputClass}>
+                    {minutes.map((minute) => <option key={minute} value={minute}>{minute}</option>)}
+                  </select>
+                </label>
+              </div>
+            </fieldset>
             <label className="block">Party size
               <input name="guestCount" type="number" min={1} max={6} defaultValue={2} required className={inputClass} />
             </label>

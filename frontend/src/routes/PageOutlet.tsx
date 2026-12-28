@@ -19,7 +19,7 @@ export function PageOutlet() {
 
   return (
     <Suspense fallback={<PageFallback />}>
-      <div className="route-enter" key={pathname}>
+      <div className={pathname === '/' ? undefined : 'route-enter'} key={pathname}>
         <Outlet />
       </div>
     </Suspense>

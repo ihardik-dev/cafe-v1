@@ -317,6 +317,63 @@ body:has(.kc-basket-drawer[open]) { overflow: hidden; }
 .kc-order-page p { color: var(--kc-muted); }
 .kc-order-page [role='alert'] { color: var(--color-destructive); }
 .kc-order-page .kc-order-reference { font-size: .83rem; overflow-wrap: anywhere; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kc-site :is(
+      .kc-section-heading,
+      .kc-feature-grid > *,
+      .kc-story-band .kc-split > *,
+      .kc-visit-teaser > *,
+      .kc-page-intro,
+      .kc-menu-filters,
+      .kc-menu-banner,
+      .kc-menu-item,
+      .kc-editorial-cover,
+      .kc-editorial-copy > *,
+      .kc-visit-details > div,
+      .kc-visit-actions,
+      .kc-order-page > *,
+      .kc-footer-inner > *
+    ) {
+      animation: kc-scroll-reveal cubic-bezier(.22, .61, .36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .kc-site :is(.kc-feature-grid, .kc-story-band .kc-split, .kc-visit-teaser, .kc-footer-inner) > :nth-child(2) {
+      animation-range: entry 10% entry 90%;
+    }
+
+    .kc-site .kc-feature-grid > :nth-child(3) {
+      animation-range: entry 20% entry 95%;
+    }
+
+    .kc-site :is(
+      .kc-section-heading, .kc-feature-grid > *, .kc-story-band .kc-split > *,
+      .kc-visit-teaser > *, .kc-menu-filters, .kc-menu-item, .kc-editorial-copy > *,
+      .kc-visit-details > div, .kc-visit-actions, .kc-order-page > *, .kc-footer-inner > *
+    ):focus-within {
+      animation-name: none;
+    }
+
+    .kc-hero-inner {
+      animation: kc-hero-scroll-away ease-in-out both;
+      animation-timeline: view();
+      animation-range: exit 12% exit 95%;
+    }
+  }
+}
+
+@keyframes kc-scroll-reveal {
+  from { opacity: .15; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes kc-hero-scroll-away {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: .2; translate: 0 -24px; }
+}
 .kc-receipt-items, .kc-receipts { display: grid; gap: 12px; }
 .kc-receipt-items { border-bottom: 1px solid var(--kc-line); padding-bottom: 15px; }
 .kc-receipts a { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--kc-line); padding: 15px; }

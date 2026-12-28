@@ -50,6 +50,59 @@
 .kc-origin-chapters button:hover { border-color: var(--kc-copper); }
 .kc-origin-chapters button[aria-pressed='true'] { background: var(--kc-copper); color: var(--kc-background); border-color: var(--kc-copper); }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kc-origin-heading {
+      animation: kc-origin-heading-reveal ease-out both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 95%;
+    }
+
+    .kc-origin-stack {
+      view-timeline: --kc-coffee-stack block;
+      animation: kc-origin-stack-reveal cubic-bezier(.25, .55, .35, 1) both;
+      animation-timeline: --kc-coffee-stack;
+      animation-range: entry 5% entry 100%;
+    }
+
+    .kc-origin-stack[data-interacted='false'] > .kc-origin-slide {
+      animation-timeline: --kc-coffee-stack;
+      animation-range: entry 20% entry 100%;
+      animation-timing-function: ease-out;
+    }
+
+    .kc-origin-stack[data-interacted='false'] > .kc-origin-slide[data-depth='1'] {
+      animation-name: kc-origin-card-fan;
+      animation-fill-mode: both;
+      --kc-fan-offset: clamp(14px, 4vw, 48px);
+      --kc-fan-angle: 2deg;
+    }
+
+    .kc-origin-stack[data-interacted='false'] > .kc-origin-slide[data-depth='2'] {
+      animation-name: kc-origin-card-fan;
+      animation-fill-mode: both;
+      animation-range: entry 35% entry 100%;
+      --kc-fan-offset: clamp(-48px, -4vw, -14px);
+      --kc-fan-angle: -2deg;
+    }
+  }
+}
+
+@keyframes kc-origin-heading-reveal {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes kc-origin-stack-reveal {
+  from { opacity: 0; translate: 0 28px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes kc-origin-card-fan {
+  from { opacity: 0; translate: var(--kc-fan-offset) 18px; rotate: var(--kc-fan-angle); }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+
 @media (max-width: 650px) {
   .kc-origin-slide { transition: none; }
   .kc-origin-slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; }
